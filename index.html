@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMEN — AI Cinematic Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">L</div>LUMEN</div>
+      <button class="new-project" id="newProject">＋ New project</button>
+      <nav class="nav">
+        <button class="active">⌁ &nbsp;Studio</button>
+        <button id="libraryButton">◫ &nbsp;Library</button>
+        <button id="audioButton">♬ &nbsp;Audio</button>
+        <button id="assetsButton">◉ &nbsp;Assets</button>
+      </nav>
+      <div class="projects">RECENT
+        <div class="project-row"><span class="project-dot"></span>Glass Horizon</div>
+        <div class="project-row"><span class="project-dot purple"></span>Neon Silence</div>
+        <div class="project-row"><span class="project-dot green"></span>Wild Places</div>
+      </div>
+      <div class="profile"><div class="avatar"></div><div><strong>Alex Morgan</strong><span>Creator plan</span></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><h1 id="projectTitle">Untitled project</h1><div class="status">Ready</div></header>
+
+      <section class="prompt-box">
+        <textarea id="prompt" aria-label="Video prompt">A lone traveler crosses a vast desert at dusk. The camera moves slowly above the dunes, revealing a glowing monolith on the horizon. Cinematic, atmospheric, 35mm film.</textarea>
+        <div class="prompt-actions">
+          <div class="prompt-tools">
+            <button class="tool-button" id="imageButton">▧ Image</button>
+            <button class="tool-button" id="scriptButton">≡ Script</button>
+            <button class="tool-button" id="musicButton">♫ Music</button>
+            <button class="icon-button" title="More options">•••</button>
+          </div>
+          <button class="generate" id="generate">Generate video</button>
+        </div>
+        <input type="file" id="imageInput" accept="image/*" multiple hidden>
+        <input type="file" id="musicInput" accept="audio/*" hidden>
+      </section>
+
+      <section class="voice-panel">
+        <div class="voice-heading"><h2>Tamil voice generator</h2><span class="voice-badge">தமிழ் · ta-IN</span></div>
+        <textarea id="tamilText" lang="ta" aria-label="Tamil narration">இந்தப் பயணம் ஒரு கனவு போலத் தொடங்குகிறது. முடிவில்லா மணற்பரப்பில், தொலைவில் ஒரு மர்மமான ஒளி தோன்றுகிறது.</textarea>
+        <div class="voice-options">
+          <div class="voice-field"><label for="tamilVoice">Voice</label><select id="tamilVoice"><option value="">Loading voices…</option></select></div>
+          <div class="voice-field"><label for="voiceSpeed">Speed: <span id="speedValue">1.0×</span></label><input class="range" id="voiceSpeed" type="range" min="0.7" max="1.3" step="0.1" value="1"></div>
+        </div>
+        <div class="voice-actions">
+          <button class="generate" id="speakTamil">▶ Preview voice</button>
+          <button class="tool-button" id="stopTamil">Stop</button>
+          <button class="tool-button" id="copyTamil">Copy script</button>
+        </div>
+        <p class="voice-help" id="voiceHelp">Uses Tamil voices installed or provided by your browser.</p>
+      </section>
+
+      <div class="assets-row" id="assetsRow"><span class="empty-assets">No uploaded images or music yet</span></div>
+
+      <div class="section-head">
+        <h2>Storyboard <span id="sceneCount">(3 scenes)</span></h2>
+        <button id="addScene">＋ Add scene</button>
+      </div>
+
+      <section class="storyboard" id="storyboard">
+        <article class="scene" draggable="true">
+          <div class="scene-preview one"><span class="scene-duration">0:08</span></div>
+          <div class="scene-info"><strong>01 · Establishing</strong><span>Wide shot</span></div>
+        </article>
+        <article class="scene" draggable="true">
+          <div class="scene-preview two"><span class="scene-duration">0:12</span></div>
+          <div class="scene-info"><strong>02 · The crossing</strong><span>Aerial</span></div>
+        </article>
+        <article class="scene" draggable="true">
+          <div class="scene-preview three"><span class="scene-duration">0:10</span></div>
+          <div class="scene-info"><strong>03 · Revelation</strong><span>Close-up</span></div>
+        </article>
+      </section>
+
+      <section class="script-editor" id="scriptEditor">
+        <div class="script-heading"><h2>Scene script</h2><button class="tool-button" id="collapseScript">Collapse</button></div>
+        <textarea id="sceneScript" lang="ta">காட்சி 1: மணல் பரப்பில் சூரியன் மறைகிறது.
+காட்சி 2: பயணி தூரத்தில் இருக்கும் ஒளியை நோக்கி நகர்கிறான்.
+காட்சி 3: ஒரு மர்மமான ஒளி வானத்தைப் பிரிக்கிறது.</textarea>
+      </section>
+
+      <section class="player-panel">
+        <div class="player" id="player">
+          <div class="player-art"></div>
+          <button class="play-button" id="playButton" aria-label="Play preview">▶</button>
+          <div class="player-time"><span id="elapsed">0:00</span><div class="progress-track"><div class="progress" id="progress"></div></div><span>0:30</span></div>
+        </div>
+        <div class="audio-controls">
+          <button class="tool-button" id="muteMusic">♫ Music: 60%</button>
+          <input class="range" id="musicVolume" type="range" min="0" max="100" value="60" aria-label="Music volume">
+          <button class="tool-button" id="exportButton">Export</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="controls">
+      <h2>Generation settings</h2>
+      <div class="control-group"><div class="control-label"><span>Model</span></div><div class="control-grid">
+        <button class="control-card selected"><strong>Cinematic V3</strong>High realism</button>
+        <button class="control-card"><strong>Motion V2</strong>Fast output</button>
+      </div></div>
+      <div class="control-group"><div class="control-label"><span>Aspect ratio</span></div><div class="control-grid">
+        <button class="control-card selected"><strong>16:9</strong>Landscape</button>
+        <button class="control-card"><strong>9:16</strong>Portrait</button>
+      </div></div>
+      <div class="control-group"><div class="control-label"><span>Motion intensity</span><strong id="motionValue">65%</strong></div><input class="range" id="motion" type="range" min="0" max="100" value="65"></div>
+      <div class="toggle-row"><span>Camera movement</span><div class="toggle on"></div></div>
+      <div class="toggle-row"><span>Natural audio</span><div class="toggle"></div></div>
+      <div class="toggle-row"><span>Upscale to 4K</span><div class="toggle on"></div></div>
+    </aside>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
